@@ -12,3 +12,6 @@ __pycache__/
 projects/transit/target/
 *.mv.db
 *.trace.db
+
+projects/platform/target/
+projects/studio/build/

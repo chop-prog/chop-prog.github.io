@@ -1,0 +1,69 @@
+name: chop-demo
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: local-demo
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  cache:
+    image: redis:7-alpine
+    command: ["redis-server","--save","","--appendonly","no"]
+  broker:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@broker:9093
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://broker:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+  platform:
+    build: ./platform
+    environment:
+      BIND: 0.0.0.0
+      DB_URL: jdbc:postgresql://database:5432/postgres
+      DB_PASS: local-demo
+      BROKER: broker:9092
+    depends_on:
+      database: {condition: service_healthy}
+      broker: {condition: service_started}
+  desk:
+    build: ./desk
+    environment:
+      ASPNETCORE_URLS: http://+:18102
+      DESK_DB: Host=database;Database=postgres;Username=postgres;Password=local-demo
+      CACHE: cache:6379
+    depends_on:
+      database: {condition: service_healthy}
+      cache: {condition: service_started}
+  watch:
+    build: ./watch
+  web:
+    build: ./studio
+    environment:
+      BIND: 0.0.0.0
+      DATABASE_URL: postgresql://postgres:local-demo@database:5432/postgres
+      PLATFORM: http://platform:18101
+      WATCH: http://watch:18103
+      DESK: http://desk:18102
+      ADMIN_KEY: ${ADMIN_KEY:-local-demo}
+    depends_on:
+      database: {condition: service_healthy}
+      platform: {condition: service_started}
+      desk: {condition: service_started}
+      watch: {condition: service_started}
+    ports:
+      - "127.0.0.1:18100:18100"
+volumes:
+  data: {}

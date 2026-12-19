@@ -1,0 +1,279 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  background: #090c12;
+  color: #f4f6fb;
+  font:
+    16px Arial,
+    sans-serif;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 75% 0, #22315166, transparent 55%);
+  min-height: 100vh;
+}
+main {
+  width: min(1080px, 91%);
+  margin: auto;
+}
+nav,
+nav div,
+.line,
+.bar,
+footer,
+form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+nav,
+footer {
+  padding: 26px 0;
+  border-bottom: 1px solid #ffffff24;
+}
+a {
+  color: #c3cbde;
+  font-size: 14px;
+  text-decoration: none;
+}
+a:hover,
+.active,
+b {
+  color: #65eed0;
+}
+nav > a {
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+}
+nav div {
+  gap: 24px;
+}
+header {
+  padding: 48px 0 16px;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.05em;
+  margin: 12px 0;
+}
+h1 {
+  font-size: clamp(54px, 8vw, 94px);
+  line-height: 1;
+}
+h2 {
+  font-size: clamp(22px, 3vw, 32px);
+}
+header span,
+small,
+code {
+  font:
+    14px/1.5 Consolas,
+    monospace;
+  color: #93a7c7;
+}
+p {
+  color: #b6c1d5;
+  line-height: 1.55;
+  max-width: 66ch;
+}
+button,
+input,
+select {
+  font: inherit;
+  border: 1px solid #ffffff22;
+  border-radius: 10px;
+  padding: 12px 15px;
+  max-width: 100%;
+  background: #151c28;
+  color: white;
+}
+button {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+button:hover:enabled {
+  border-color: #65eed0;
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.primary {
+  background: #65eed0;
+  color: #061a19;
+}
+.primary:enabled:hover {
+  background: #abffed;
+}
+input {
+  min-width: 0;
+  flex: 1;
+  background: #0d121d;
+}
+form {
+  margin: 14px 0 22px;
+}
+fieldset {
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+article,
+.deal {
+  background: #111721;
+  border: 1px solid #ffffff18;
+  border-radius: 18px;
+  padding: clamp(16px, 2.4vw, 30px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.deal {
+  margin-top: 14px;
+  background: #1a2231;
+  padding: 16px;
+}
+.deal button {
+  padding: 9px;
+  margin: 2px;
+}
+.cols {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 16px 0;
+}
+.wallet {
+  background:
+    radial-gradient(circle at 100% 110%, #265e63, transparent 70%), #10222a;
+}
+.w1 {
+  background:
+    radial-gradient(circle at 100% 110%, #594687, transparent 70%), #211c36;
+}
+strong {
+  display: block;
+  font-size: clamp(26px, 4vw, 48px);
+  letter-spacing: -0.05em;
+  margin-top: 26px;
+}
+.line {
+  padding: 14px 0;
+  border-top: 1px solid #ffffff15;
+}
+.bar small,
+[role="status"] {
+  color: #65eed0;
+}
+[role="status"] {
+  min-height: 24px;
+  padding-top: 6px;
+}
+footer {
+  margin-top: 50px;
+  border-top: 1px solid #ffffff24;
+  border-bottom: none;
+}
+svg {
+  width: 100%;
+  margin: 16px 0;
+}
+input[type="range"] {
+  accent-color: #65eed0;
+  vertical-align: middle;
+}
+.device {
+  height: 160px;
+  background: linear-gradient(140deg, #d9e3ed, #95abbd);
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.device i {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #111 2%,
+    #455263 5%,
+    #0a1422 58%,
+    #a7bfd5 60%,
+    #475364 64%,
+    #182132 70%
+  );
+  box-shadow:
+    0 12px 0 #161c24,
+    0 30px 28px #17243399;
+  transform: rotateX(35deg);
+}
+.d1 {
+  background: linear-gradient(140deg, #f9dfbe, #af9079);
+}
+.d1 i {
+  width: 100px;
+  height: 96px;
+  border-radius: 8px;
+  transform: skewX(-20deg);
+  background: linear-gradient(100deg, #504e4c, #dfd8cc, #988e89);
+  border-bottom: 12px solid #faf5ea;
+  box-shadow:
+    10px 12px #45413f,
+    0 24px 18px #41251777;
+}
+.d2 {
+  background: linear-gradient(140deg, #e9e7ff, #9283ae);
+}
+.d2 i {
+  width: 182px;
+  height: 92px;
+  border-radius: 8px;
+  transform: rotate(-13deg) skewX(13deg);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 14px, #20202c 14px 17px),
+    repeating-linear-gradient(#ebebee 0 14px, #20202c 14px 18px);
+  border: 6px solid #20202c;
+  box-shadow:
+    0 8px #11111d,
+    0 24px 18px #24253777;
+}
+@media (max-width: 720px) {
+  .cols {
+    grid-auto-flow: row;
+  }
+  nav div {
+    gap: 12px;
+  }
+  nav div a {
+    font-size: 13px;
+  }
+  form > * {
+    width: 100%;
+    flex: auto;
+  }
+  form input {
+    flex: auto;
+  }
+  header {
+    padding-top: 30px;
+  }
+  small,
+  code {
+    font-size: 12px;
+  }
+  .line {
+    gap: 8px;
+  }
+  footer a {
+    font-size: 12px;
+  }
+}

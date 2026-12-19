@@ -4,6 +4,10 @@
 
 ![Portfolio preview](docs/fullstack.png)
 
+## [Five interactive applications, architecture and tests](projects/README.md)
+
+Vault · Orbit · Form · Signal · Branch
+
 ## Engineering projects
 
 - [Transit](projects/transit) — Java 21, Spring Boot, JDBC. Transactional tracking journal with concurrent HTTP tests.
@@ -67,5 +71,6 @@ npm test
 ## License
 
 [MIT](LICENSE)
+
 
 

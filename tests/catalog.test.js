@@ -7,10 +7,10 @@ test('catalog includes all archive demos and lab entries',()=>{
  const links=[...old.matchAll(/class="(?:shot|lab-card)" href="([^"]+)"/g)]
  assert.equal(links.length,22)
  for(const [,url] of links) assert.ok(html.includes('href="'+url.replace('https://chop-prog.github.io','')+'"'),url)
- assert.equal(html.match(/<li data-cat/g).length,31)
+ assert.equal(html.match(/<li data-cat/g).length,36)
 })
 test('local catalog assets and case links exist',()=>{
- for(const [,path] of html.matchAll(/src="([^"]+)"/g)) assert.ok(existsSync(path),path)
+ for(const [,path] of html.matchAll(/src="([^"]+)"/g)) assert.ok(existsSync(path.split("?")[0]),path)
  for(const [,id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes('id="'+id+'"'),id)
 })
 
