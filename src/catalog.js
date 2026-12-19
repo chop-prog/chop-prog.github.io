@@ -66,9 +66,43 @@ function draw(yaw,pitch){
   }
 }
 draw(.38,.41)
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  canvas.onpointermove=e=>draw(.38+(e.offsetX/canvas.clientWidth-.5)*.8,.41+(e.offsetY/canvas.clientHeight-.5)*.65)
-  canvas.onpointerleave=()=>draw(.38,.41)
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let yaw=.38, pitch=.41, targetYaw=yaw, targetPitch=pitch
+let frame=0, last=0
+function animate(now){
+  frame=0
+  const factor=1-Math.exp(-Math.min(32, last ? now-last : 16)/78)
+  last=now
+  yaw+=(targetYaw-yaw)*factor
+  pitch+=(targetPitch-pitch)*factor
+  const done=Math.hypot(targetYaw-yaw,targetPitch-pitch)<.001
+  if(done){
+    yaw=targetYaw
+    pitch=targetPitch
+    last=0
+  }else frame=requestAnimationFrame(animate)
+  draw(yaw,pitch)
 }
-
-
+function aim(x=.38,y=.41){
+  targetYaw=x
+  targetPitch=y
+  if(!frame && (yaw!==x||pitch!==y)) frame=requestAnimationFrame(animate)
+}
+function reset(){
+  if(!reduced.matches && !document.hidden) return aim()
+  cancelAnimationFrame(frame)
+  frame=last=0
+  yaw=targetYaw=.38
+  pitch=targetPitch=.41
+  draw(yaw,pitch)
+}
+canvas.onpointermove=e=>{
+  if(reduced.matches||e.pointerType==='touch')return
+  const box=canvas.getBoundingClientRect()
+  aim(.38+((e.clientX-box.left)/box.width-.5)*.8,
+      .41+((e.clientY-box.top)/box.height-.5)*.65)
+}
+canvas.onpointerleave=canvas.onpointercancel=reset
+window.addEventListener('blur',reset)
+document.addEventListener('visibilitychange',reset)
+reduced.addEventListener('change',reset)

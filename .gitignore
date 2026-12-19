@@ -8,3 +8,7 @@ Thumbs.db
 **/obj/
 *.db*
 __pycache__/
+
+projects/transit/target/
+*.mv.db
+*.trace.db

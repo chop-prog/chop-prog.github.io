@@ -1,10 +1,13 @@
 # chop-prog: portfolio
 
-**[chop-prog.github.io](https://chop-prog.github.io)**: Fullstack portfolio · C# / .NET, Python, SQL, React and TypeScript. [Bilingual archive](https://chop-prog.github.io/src/archive.html)
+**[chop-prog.github.io](https://chop-prog.github.io)**: Fullstack portfolio · Java, C# / .NET, Python, SQL, React and TypeScript. [Bilingual archive](https://chop-prog.github.io/src/archive.html)
 
 ![Portfolio preview](docs/fullstack.png)
 
 ## Engineering projects
+
+- [Transit](projects/transit) — Java 21, Spring Boot, JDBC. Transactional tracking journal with concurrent HTTP tests.
+- [Dispatch](projects/dispatch) — ASP.NET Core, EF Core. Durable delivery with bounded retries and restart tests.
 
 - [Reserve](projects/reserve) — ASP.NET Core API with a reproducible 32-client integration test and SQLite constraints.
 - [Match](projects/match) — Python and SQL reconciliation with duplicate handling and exception reporting.
@@ -64,4 +67,5 @@ npm test
 ## License
 
 [MIT](LICENSE)
+
 
