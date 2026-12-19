@@ -3,3 +3,8 @@ _site/
 .DS_Store
 Thumbs.db
 *.log
+
+**/bin/
+**/obj/
+*.db*
+__pycache__/

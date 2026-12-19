@@ -1,10 +1,16 @@
 # chop-prog: portfolio
 
-**[chop-prog.github.io](https://chop-prog.github.io)**: the portfolio of a frontend developer, in English and Russian.
+**[chop-prog.github.io](https://chop-prog.github.io)**: Fullstack portfolio · C# / .NET, Python, SQL, React and TypeScript. [Bilingual archive](https://chop-prog.github.io/src/archive.html)
 
-![Portfolio preview](docs/preview.jpg)
+![Portfolio preview](docs/fullstack.png)
 
-## Projects featured
+## Engineering projects
+
+- [Reserve](projects/reserve) — ASP.NET Core API with a reproducible 32-client integration test and SQLite constraints.
+- [Match](projects/match) — Python and SQL reconciliation with duplicate handling and exception reporting.
+- [Pulse](src/pulse.js) — sales dashboard with CSV export.
+
+## Archive
 
 | | Project | Stack |
 |---|---|---|
@@ -58,3 +64,4 @@ npm test
 ## License
 
 [MIT](LICENSE)
+

@@ -1,30 +1,58 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>chop-prog — Frontend-разработчик · React и TypeScript</title>
-<meta name="description" content="Интерактивные веб-приложения на React и TypeScript. Демо, исходный код и контакты разработчика chop-prog.">
+<title>chop-prog — Fullstack-разработчик · C# / Python / React</title>
+<meta name="description" content="Бронирование на ASP.NET Core, сверка платежей на Python и SQL, приложения на React и TypeScript. Демо, исходный код и контакты разработчика chop-prog.">
 <link rel="stylesheet" href="src/home.css">
 <header><a class="brand" href="./"><b>✳</b> chop-prog</a><nav><a href="#work">Проекты</a><a href="src/archive.html">RU / EN · Архив</a><a href="https://github.com/chop-prog">GitHub ↗</a></nav></header>
 <main>
 <section class="hero">
 <div><small><i></i> Открыт к предложениям</small>
-<h1>Frontend<span>.</span><br>React + TS</h1>
-<p>Разрабатываю интерфейсы для команд. Работаю с данными, синхронизацией в реальном времени и доступностью с клавиатуры.</p>
+<h1>Fullstack<span>.</span><br>Разработчик</h1>
+<p>Создаю веб-сервисы от схемы базы данных до интерфейса. Проверяю, как они работают при одновременных запросах, сбоях и повторах.</p>
+<div class="stack">C# / .NET　 Python　 SQL　 React　 TypeScript</div>
 <a class="cta" href="https://t.me/chunua4">Написать в Telegram ↗</a></div>
-<article id="pulse">
+<article class="race">
+<div class="row"><strong>Reserve</strong><small>01 / BACKEND</small></div>
+<div class="endpoint">POST　/bookings　 ·　 место 42</div>
+<div id="matrix" aria-label="Ответы сервера"></div>
+<div class="row"><small id="response" aria-live="polite">Запись теста API</small><button id="play">Повторить ↻</button></div>
+</article></section>
+<section class="cases" id="work">
+<div><small>01 / C# · ASP.NET Core 10 · SQLite</small>
+<h2>Одно место, 32 запроса</h2>
+<p>Два клиента могут одновременно увидеть свободное место. В Reserve уникальность брони проверяет сама база при записи. Повтор с тем же ключом возвращает уже созданную бронь.</p>
+<div class="stats"><div>1<small>201 · создано</small></div><div>31<small>409 · занято</small></div><div>1<small>строка в БД</small></div></div>
+<p>Вверху — запись локального теста. Выберите любой квадрат, чтобы увидеть ответ API.</p>
+<a href="https://github.com/chop-prog/chop-prog.github.io/tree/main/projects/reserve">Исходники и запуск ↗</a>　<a href="assets/race.json">JSON ↗</a></div>
+<div class="codebox"><small>Reserve / Program.cs</small><pre><span>INSERT INTO</span> bookings
+    <em>VALUES</em> ($seat, $id)
+    <em>ON CONFLICT DO NOTHING</em></pre>
+<hr><small>Проверки HTTP</small>
+<p>Повтор той же брони <b>200 OK</b></p>
+<p>Смена места с тем же ключом <b>409 Conflict</b></p>
+<p>Место вне диапазона <b>400 Bad Request</b></p></div>
+</section>
+<section class="cases">
+<div><small>02 / Python · SQL · CSV</small><h2>Сверка платежей</h2>
+<p>Match сравнивает заказы с банковской выгрузкой. Если платёж пришёл дважды, он учитывается один раз. Частичные оплаты суммируются по заказу.</p>
+<p>В учебной выборке есть недоплата, пропущенная оплата, дубль и платёж без заказа. Отфильтруйте отчёт, чтобы найти их.</p>
+<a href="https://github.com/chop-prog/chop-prog.github.io/tree/main/projects/match">Исходники и запуск ↗</a>　<a href="assets/report.json">JSON ↗</a></div>
+<div class="report"><div class="row"><strong>Match</strong><button id="filter" aria-pressed="false">Только проблемы</button></div>
+<table><thead><tr><th>Заказ</th><th>Разница</th><th>Статус</th></tr></thead><tbody></tbody></table><small>Разница = оплачено − сумма заказа</small></div></section>
+<section class="cases"><div><small>03 / JavaScript · CSV</small><h2>Аналитика продаж</h2><p>Pulse показывает выручку по каналам продаж. Выберите период и канал, чтобы пересчитать итог и скачать выборку. Данные учебные.</p><a href="https://github.com/chop-prog/chop-prog.github.io/blob/main/src/pulse.js">Код ↗</a></div><article id="pulse">
 <div class="row"><strong><span>◩</span> Pulse</strong><small>Демо · июнь</small></div>
 <div class="row controls"><label>Выручка <select aria-label="Канал продаж"><option>Все каналы</option><option>Сайт</option><option>Магазин</option></select></label>
 <div><button aria-pressed="true">7 дн.</button><button aria-pressed="false">14 дн.</button></div></div>
 <output aria-live="polite"></output><div id="chart"></div>
 <div class="row"><div id="detail"></div><a id="csv" download="pulse.csv">Скачать CSV ↓</a></div>
 </article></section>
-<div class="row" id="work"><h2>Избранные проекты</h2><a href="src/archive.html">Весь каталог ↗</a></div>
+<div class="row" id="frontend"><h2>Веб-приложения</h2><a href="src/archive.html">Весь каталог ↗</a></div>
 <section class="grid">
 <div><a href="/relay/"><img src="assets/relay.jpg" alt="Relay — открыть демо"></a><div class="row"><h3>Relay</h3><a href="https://github.com/chop-prog/relay">Код ↗</a></div><small>React · TypeScript · SSE</small><p>Вопросы и голосования для встреч. Ведущий управляет очередью, а участники видят изменения без перезагрузки.</p><a href="/relay/">Открыть демо ↗</a></div>
 <div><a href="/flowboard/"><img src="assets/flowboard.jpg" alt="Flowboard — открыть демо"></a><div class="row"><h3>Flowboard</h3><a href="https://github.com/chop-prog/flowboard">Код ↗</a></div><small>React 19 · dnd-kit · Vitest</small><p>Канбан для команды. Задачи можно перемещать между колонками мышью и с клавиатуры.</p><a href="/flowboard/">Открыть демо ↗</a></div>
 <div><a href="/seismic/"><img src="assets/seismic.jpg" alt="Seismic — открыть демо"></a><div class="row"><h3>Seismic</h3><a href="https://github.com/chop-prog/seismic">Код ↗</a></div><small>TypeScript · Web Workers · Canvas</small><p>Карта землетрясений по данным USGS. Фильтры связывают карту и графики, обработка данных вынесена в фоновый поток.</p><a href="/seismic/">Открыть демо ↗</a></div>
 <div><a href="/tandem/"><img src="assets/tandem.jpg" alt="Tandem — открыть демо"></a><div class="row"><h3>Tandem</h3><a href="https://github.com/chop-prog/tandem">Код ↗</a></div><small>TypeScript · CRDT · BroadcastChannel</small><p>Доска для совместного рисования. Откройте две вкладки, чтобы проверить синхронизацию правок без сервера.</p><a href="/tandem/">Открыть демо ↗</a></div>
 </section>
-<section class="note"><h3>Pulse · аналитика продаж</h3><p>Интерактивный пример в начале страницы работает на учебных данных. Выберите канал и период, чтобы сравнить продажи по дням и выгрузить выборку в CSV.</p><a href="#pulse">К графику ↑</a>　<a href="https://github.com/chop-prog/chop-prog.github.io/blob/main/src/pulse.js">Код ↗</a></section>
 </main><footer class="row"><strong>Обсудим работу?</strong><a href="https://t.me/chunua4">@chunua4 ↗</a></footer>
-<script type="module" src="src/pulse.js"></script></html>
+<script type="module" src="src/pulse.js"></script><script type="module" src="src/cases.js"></script></html>
 

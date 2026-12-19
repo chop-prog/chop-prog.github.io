@@ -1,0 +1,58 @@
+[
+  {
+    "order_id": "A101",
+    "expected": 250000,
+    "received": 250000,
+    "delta": 0,
+    "repeats": 0,
+    "status": "ok"
+  },
+  {
+    "order_id": "A102",
+    "expected": 370000,
+    "received": 370000,
+    "delta": 0,
+    "repeats": 1,
+    "status": "duplicate"
+  },
+  {
+    "order_id": "A103",
+    "expected": 429000,
+    "received": 400000,
+    "delta": -29000,
+    "repeats": 0,
+    "status": "mismatch"
+  },
+  {
+    "order_id": "A104",
+    "expected": 158000,
+    "received": 0,
+    "delta": -158000,
+    "repeats": 0,
+    "status": "missing"
+  },
+  {
+    "order_id": "A105",
+    "expected": 98000,
+    "received": 98000,
+    "delta": 0,
+    "repeats": 0,
+    "status": "ok"
+  },
+  {
+    "order_id": "A106",
+    "expected": 420000,
+    "received": 420000,
+    "delta": 0,
+    "repeats": 0,
+    "status": "ok"
+  },
+  {
+    "order_id": "A107",
+    "expected": 0,
+    "received": 65000,
+    "delta": 65000,
+    "repeats": 0,
+    "status": "orphan"
+  }
+]
