@@ -21,9 +21,9 @@ function update(sync=true){
   }
   let count=0
   for(const entry of entries){
-    const text=normalize(entry.textContent+' '+entry.dataset.cat)
+    const text=normalize([entry.querySelector('h3').textContent,entry.querySelector('p').textContent,entry.querySelector('small:last-of-type').textContent,entry.dataset.cat].join(' '))
     entry.hidden=!(category==='Все'||entry.dataset.cat.split(' ').includes(category))||
-      !terms.every(term=>text.includes(term))
+      !terms.every(term=>term==='java'?/\bjava\b/.test(text):text.includes(term))
     if(!entry.hidden) count++
   }
   document.querySelector('#total').textContent=count
@@ -70,4 +70,5 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   canvas.onpointermove=e=>draw(.38+(e.offsetX/canvas.clientWidth-.5)*.8,.41+(e.offsetY/canvas.clientHeight-.5)*.65)
   canvas.onpointerleave=()=>draw(.38,.41)
 }
+
 
