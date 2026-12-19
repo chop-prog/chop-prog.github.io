@@ -14,7 +14,7 @@ test('no empty translations', () => {
 });
 
 test('every data-i18n key used in the HTML exists, and the HTML ships the English text', () => {
-  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../src/archive.html', import.meta.url), 'utf8');
   const used = [...html.matchAll(/data-i18n="([^"]+)"[^>]*>([^<]*)</g)];
   assert.ok(used.length > 20);
   for (const [, key, text] of used) {
@@ -40,3 +40,5 @@ test('language detection: saved choice wins, then browser languages', () => {
   assert.equal(detectLang('xx', ['de-DE']), 'en');
   assert.equal(detectLang(null, []), 'en');
 });
+
+
