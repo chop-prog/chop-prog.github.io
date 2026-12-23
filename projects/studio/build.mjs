@@ -1,3 +1,4 @@
+import {existsSync} from "node:fs";
 import { build } from "esbuild";
 import { mkdir, copyFile } from "node:fs/promises";
 const out = "../../src/apps/";
@@ -21,3 +22,5 @@ for (const name of ["bank", "forge", "shop", "desk", "watch"]) {
   await copyFile("app.html", out + name + ".html");
 }
 await copyFile("app.css", out + "app.css");
+if (existsSync("../../scripts/home.html")) await import("./standalone.mjs");
+

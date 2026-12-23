@@ -74,3 +74,7 @@ npm test
 
 
 
+
+## Standalone build
+
+Edit the homepage in scripts/home.html. Run npm ci --prefix projects/studio and npm run build --prefix projects/studio from the repository root. This produces index.html with embedded WebP previews and bundles the app pages and shared lab script. Run npm test before publishing.

@@ -99,7 +99,7 @@ function Suite() {
         set((prev) => ({ ...prev, [id]: result }));
       } else if (a) {
         const next = apply(s, a, actor);
-        localStorage.setItem(key, JSON.stringify(next[id]));
+        try { localStorage.setItem(key, JSON.stringify(next[id])); } catch { /* In-memory mode if storage is unavailable. */ }
         set(next);
       }
       if (a)
@@ -117,7 +117,7 @@ function Suite() {
     if (live && id !== "watch") void run();
   }, []);
   function reset() {
-    localStorage.removeItem(key);
+    try { localStorage.removeItem(key); } catch { /* In-memory mode. */ }
     set(seed());
     remember(null);
     pending.current = null;
@@ -216,7 +216,7 @@ function Suite() {
                     pending.current.amount !== +amount
                   )
                     pending.current = {
-                      id: crypto.randomUUID(),
+                      id: globalThis.crypto?.randomUUID?.() ?? "demo-" + Date.now(),
                       sender,
                       amount: +amount,
                     };
@@ -382,7 +382,7 @@ function Suite() {
                   onClick={async () => {
                     pending.current ??= {
                       action: "order",
-                      id: crypto.randomUUID(),
+                      id: globalThis.crypto?.randomUUID?.() ?? "demo-" + Date.now(),
                       items: cart
                         .map((qty, i) => ({ id: i + 1, qty }))
                         .filter((i) => i.qty),
@@ -491,4 +491,5 @@ function Suite() {
   );
 }
 createRoot(document.getElementById("root")!).render(<Suite />);
+
 

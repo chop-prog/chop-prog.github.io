@@ -10,7 +10,8 @@ test('catalog includes all archive demos and lab entries',()=>{
  assert.equal(html.match(/<li data-cat/g).length,36)
 })
 test('local catalog assets and case links exist',()=>{
- for(const [,path] of html.matchAll(/src="([^"]+)"/g)) assert.ok(existsSync(path.split("?")[0]),path)
+ for(const [,path] of html.matchAll(/src="([^"]+)"/g)) assert.ok(path.startsWith("data:image/webp;") || existsSync(path.split("?")[0]),path)
  for(const [,id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes('id="'+id+'"'),id)
 })
+
 

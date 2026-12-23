@@ -1,7 +1,7 @@
+import race from '../assets/race.json'
+import report from '../assets/report.json'
 async function load(file) {
-  const response = await fetch('assets/'+file+'.json')
-  if (!response.ok) throw Error(file)
-  return response.json()
+  return file === 'race' ? race : report
 }
 const matrix=document.querySelector('#matrix')
 const caption=document.querySelector('#response')
@@ -48,3 +48,4 @@ load('report').then(rows=>{
     filter.textContent=active?'Все заказы':'Только проблемы'
   }
 }).catch(()=>filter.textContent='Отчёт недоступен')
+

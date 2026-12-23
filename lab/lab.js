@@ -25,8 +25,9 @@
     }
     var a = document.createElement('a');
     a.className = 'lab-back';
-    a.href = '../../#lab';
+    a.href = '../../#work';
     a.textContent = en ? '← chop-prog · Lab' : '← chop-prog · Лаборатория';
     document.body.appendChild(a);
   });
 })();
+
